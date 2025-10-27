@@ -1,0 +1,31 @@
+@host = http://localhost:3002
+
+### Health
+GET {{host}}/v1/health
+
+### Health SERPRO
+GET {{host}}/v1/health/serpro
+
+### PGDASD — listar períodos por ano
+POST {{host}}/v1/pgdasd/periodos
+Content-Type: application/json
+
+{
+  "cnpjContribuinte": "11156091000175",
+  "ano": "2025"
+}
+
+### PGDASD — baixar PDFs por PA (JSON base64)
+POST {{host}}/v1/pgdasd/arquivos
+Content-Type: application/json
+
+{
+  "cnpjContribuinte": "11156091000175",
+  "pa": "202504"
+}
+
+### PGDASD — download direto (declaracao) — retorna application/pdf
+GET {{host}}/v1/pgdasd/download?cnpjContribuinte=11156091000175&pa=202504&tipo=declaracao
+
+### PGDASD — download direto (recibo)
+GET {{host}}/v1/pgdasd/download?cnpjContribuinte=11156091000175&pa=202504&tipo=recibo

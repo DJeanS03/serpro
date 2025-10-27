@@ -1,0 +1,256 @@
+@base = http://localhost:3000
+
+GET {{base}}/serpro/token
+
+###
+POST {{base}}/serpro/consulta
+Content-Type: application/json
+
+{
+  "tokenAutorizacao": "hri45mT8xXb5MELl0UDIKsqJoAtlW3lvlIFgowxFtlEU",
+  "cnpj": "26931011000189",
+  "decrypt": "true"
+}
+
+
+### ================================================
+### ======================
+### VARIÁVEIS DO ARQUIVO
+### ======================
+@cnpj = 26931011000189
+@ano = 2025
+@pa = 202501   // AAAAMM
+#@base = https://gateway.apiserpro.serpro.gov.br/integra-contador/v1
+@base = https://gateway.apiserpro.serpro.gov.br/integra-contador-trial/v1
+
+
+@bearer = eyJ4NXQiOiJaVEE1WW1SbU5Ea3dNMlUxWkRZMk9EaGxOekZsWm1WbU5XSmtPREUzWW1NeE5UWmpaREUzWlEiLCJraWQiOiJOalk1TkdRMlkyTmxNV0k0T1dSak9ESmlaREV3WkdaaE5ETXpNek5qWVRRek1XWTNNamMxTjJZeE56YzJaRGMyTVdFNE56RmpZalprTVdabFl6WmhZd19SUzI1NiIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJhdXRlbnRpa3VzIiwiYXV0IjoiQVBQTElDQVRJ T04iLCJhdWQiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwibmJmIjoxNzYxMDc3NzE1LCJhenAiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwic2NvcGUiOiJkZWZh dWx0IiwiaXNzIjoiaHR0cHM6XC9cL3B1Ymxpc2hlci5hcGlzZXJwcm8uc2VycHJvLmdvdi5icjo0NDNcL29hdXRoMlwvdG9rZW4iLCJyZWFsbSI6eyJzaWduaW5nX3RlbmFudCI6ImNhcmJv bi5zdXBlciJ9LCJleHAiOjE3NjEwODEzMTUsImlhdCI6MTc2MTA3NzcxNSwianRpIjoiMGIyYzQ1NjQtMjE3Zi00NTlkLWI1MmEtZjZhYjU1Y2M0NjI0In0.ZAVIpHU18wdcAxGcMB-n5Qsj kR_N8T6QUgYjARUCGOdTYtjLwZKaGjabxARcyNDzzAIWvPcBbZ1TepCQD02gCup7xvrEUWwOOIwWiTE2jjPo7iErxVW2fFIb-v5DrFsYB4sk0pGBWPZCDveCt3wKfueiGu34M-e_28ZSyruz nr_0FuJkEdLIEGRd93D61ybg6nFDD0IJ_SgBhMz9o-l8PFo7juqoznNKL-thG_7P-RCVTpbBAoLZ1SssZqa7bZWkFqvbPziWbCGzvm1PXTThQVqmS-Vd4I0NPnI-GsnsoMtG_Ev2tr5j2Rrj _myndyFno8VGFNsqbY_XB94LqjSP1A
+@jwt = eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyNjkzMTAxMTAwMDE4OSIsInRpcG8iOiJQSiIsImFjY2VzcyI6ImV5SjROWFFpT2lKYVZFRTFXVzFTYlU1RWEzZE5NbFV4V2tSWk1rOUVhR3hPZWtac1dtMVdiVTVYU210UFJFVXpXVzFOZUU1VVdtcGFSRVV6V2xFaUxDSnJhV1FpT2lKT2FsazFUa2RSTWxreVRteE5WMGswVDFkU2FrOUVTbWxhUkVWM1drZGFhRTVFVFhwTmVrNXFXVlJSZWs xWFdUTk5hbU14VGpKWmVFNTZZekphUkdNeVRWZEZORTU2Um1wWmFscHJUVmRhYkZsNldtaFpkMTlTVXpJMU5pSXNJbUZzWnlJNklsSlRNalUySW4wLmV5SnpkV0lpT2lKaGRYUmxiblJwYTN Weklpd2lZWFYwSWpvaVFWQlFURWxEUVZSSlQwNGlMQ0poZFdRaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYm1KbUlqb3hOell4TURjM056RTFMQ0poZW5 BaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYzJOdmNHVWlPaUprWldaaGRXeDBJaXdpYVhOeklqb2lhSFIwY0hNNlhDOWNMM0IxWW14cGMyaGxjaTVoY0d selpYSndjbTh1YzJWeWNISnZMbWR2ZGk1aWNqbzBORE5jTDI5aGRYUm9NbHd2ZEc5clpXNGlMQ0p5WldGc2JTSTZleUp6YVdkdWFXNW5YM1JsYm1GdWRDSTZJbU5oY21KdmJpNXpkWEJsY2l KOUxDSmxlSEFpT2pFM05qRXdPREV6TVRVc0ltbGhkQ0k2TVRjMk1UQTNOemN4TlN3aWFuUnBJam9pTUdJeVl6UTFOalF0TWpFM1ppMDBOVGxrTFdJMU1tRXRaalpoWWpVMVkyTTBOakkwSW4 wLlpBVklwSFUxOHdkY0F4R2NNQi1uNVFzamtSX044VDZRVWdZakFSVUNHT2RUWXRqTHdaS2FHamFieEFSY3lORHp6QUlXdlBjQmJaMVRlcENRRDAyZ0N1cDd4dnJFVVd3T09Jd1dpVEUyamp QbzdpRXJ4VlcyZkZJYi12NURyRnNZQjRzazBwR0JXUFpDRHZlQ3Qzd0tmdWVpR3UzNE0tZV8yOFpTeXJ1em5yXzBGdUprRWRMSUVHUmQ5M0Q2MXliZzZuRkREMElKX1NnQmhNejlvLWw4UEZ vN2p1cW96bk5LTC10aEdfN1AtUkNWVHBiQkFvTFoxU3NzWnFhN2JaV2tGcXZiUHppV2JDR3p2bTFQWFRUaFFWcW1TLVZkNEkwTlBuSS1Hc25zb010R19FdjJ0cjVqMlJyal9teW5keUZubzh WR0ZOc3FiWV9YQjk0THFqU1AxQSIsImNlcnRpZmljYXRlRGV0YWlscyI6eyJzZXJpYWxOdW1iZXIiOiI1NDM3ODU1Nzg3NDc3NTE2OTQ2IiwiaXNzdWVyRE4iOiJDTj1BQyBTT0xVVEkgTXV sdGlwbGEgdjUsIE9VPUFDIFNPTFVUSSB2NSwgTz1JQ1AtQnJhc2lsLCBDPUJSIiwidmFsaWRVbnRpbCI6IjIwMjYtMDctMThUMTY6NDg6MDAtMDMwMCIsInZhbGlkRnJvbSI6IjIwMjUtMDc tMThUMTY6NDg6MDAtMDMwMCIsInZlcnNpb24iOiIzIiwic3ViamVjdEROIjoiQ049Q09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBOjI2OTMxMDExMDAwMTg 5LCBPVT1DZXJ0aWZpY2FkbyBQSiBBMSwgT1U9Q2VydGlmaWNhZG8gRGlnaXRhbCwgT1U9NDYyNTU0NTkwMDAxMzcsIE9VPUFDIFNPTFVUSSBNdWx0aXBsYSB2NSwgTD1TYWx2YWRvciwgU1Q 9QkEsIE89SUNQLUJyYXNpbCwgQz1CUiJ9LCJpcCI6IjIwMS4xOC4yMzIuMTMwIiwicm9sZXMiOlt7ImlkIjoiVEVSQ0VJUk9TIiwiZGVzYyI6IlRlcmNlaXJvcyIsInRyYW5zIjpbIkRFRkF VTFQiXX1dLCJpc3MiOiJTQVBJIiwiY3BmIjoiMDA0MDczMzU1NjAiLCJub21lIjoiQUxBTklPIE1PUkVJUkEgREUgTUVORVpFUyIsImV4cCI6MTc2MTA4MTMxNSwiaWF0IjoxNzYxMDc4MjU xLCJkZXNjIjoiQ09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBIn0.PV1qQ9tQEv984lzyBO4x_jzESwCB-jDy5538NR2GRVMeDouYMD9P2wRB1DGcZF9YD5V xTvSsYfvQ8cZsNi6GnDWPqquIsamZP6cGAoZ8i88PXzQOtCEPKJRQOFkHdjmnpGOlhQP85qvuuSt5aVqlAmEiLTaA8ejXVl08pJQ1EZ1Vqhoq3BGhhmxfagy6-6o_6WCbXLYnGRfVUBzHPzL Qz_QfQ_jreuFnBG5LI_jQkQLhKuoUiEL-tTPl3wVKnUQbDxaByhw2UI91DYIfvnIGGxQFWwDH0mucKCfMr9_uQRYxW2V5mYmrnemOE_MrEqxU4-z4zuEs9E5ST5zRkQ9fT4zMYf8CgzHGPte PyxWhR92WE7thcTKDC0y73MADGa4qbtvpslRbWe4ugxpZEdOAYTwmH7wwUFO8RzOyrq15TQuM4pyC0G2DcxsiOUWkiP4as2lYamPkheBNSG5HptY9pXlS5f2k1ZbDaYB-9SjB02brvZoWY3M 5vrcAu1xYNXsMY7KcvVPMPDGknNlI6Qddz8pwBIhh_3SaijwHHqGsy9jRbNRY_O9zJ7v8T2rE4Zce8fR5FVeQVBdPWxi8dFERcp1QE7hkEnLBRcyn_d8b8FFWRBSGmaMehh8SrunokmEMCwu PT2II6jZ_UuG_CHbTPj02bXAyUlXDB7vCmM98kO0
+
+### A) Consultar declarações por ano (CONSDECLARACAO13) -> pegar numeroDeclaracao
+POST {{base}}/Consultar
+Authorization: Bearer {{bearer}}
+jwt_token: {{jwt}}
+Content-Type: application/json
+X-Request-Tag: PGDASD-{{$timestamp}}
+
+{
+  "contratante":       { "numero": "{{cnpj}}", "tipo": 2 },
+  "autorPedidoDados":  { "numero": "{{cnpj}}", "tipo": 2 },
+  "contribuinte":      { "numero": "{{cnpj}}", "tipo": 2 },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSDECLARACAO13",
+    "versaoSistema": "1.0",
+    "dados": "{ \"anoCalendario\": \"{{ano}}\" }"
+  }
+}
+
+### B) Consultar ÚLTIMA declaração do período (CONSULTIMADECREC14) -> pegar numeroDeclaracao
+POST {{base}}/Consultar
+Authorization: Bearer {{bearer}}
+jwt_token: {{jwt}}
+Content-Type: application/json
+X-Request-Tag: PGDASD-{{$timestamp}}
+
+{
+  "contratante":       { "numero": "{{cnpj}}", "tipo": 2 },
+  "autorPedidoDados":  { "numero": "{{cnpj}}", "tipo": 2 },
+  "contribuinte":      { "numero": "{{cnpj}}", "tipo": 2 },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSULTIMADECREC14",
+    "versaoSistema": "1.0",
+    "dados": "{ \"periodoApuracao\": \"{{pa}}\" }"
+  }
+}
+
+
+
+
+
+### ======================
+### VARIÁVEIS DO ARQUIVO
+### ======================
+@cnpj = 26931011000189
+@num  = 26931011202501001
+@base = https://gateway.apiserpro.serpro.gov.br/integra-contador/v1
+# @base = https://gateway.apiserpro.serpro.gov.br/integra-contador-trial/v1
+
+### Consultar Declaração/Recibo por número (CONSDECREC15)
+POST {{base}}/Consultar
+Authorization: Bearer {{bearer}}
+jwt_token: {{jwt}}
+Content-Type: application/json
+X-Request-Tag: PGDASD-{{$timestamp}}
+
+{
+  "contratante":       { "numero": "{{cnpj}}", "tipo": 2 },
+  "autorPedidoDados":  { "numero": "{{cnpj}}", "tipo": 2 },
+  "contribuinte":      { "numero": "{{cnpj}}", "tipo": 2 },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSDECREC15",
+    "versaoSistema": "1.0",
+    "dados": "{ \"numeroDeclaracao\": \"{{num}}\" }"
+  }
+}
+
+
+
+
+
+
+
+### PGDASD - Consultar Declaração/Recibo (CONSDECREC15)
+@base = https://gateway.apiserpro.serpro.gov.br/integra-contador/v1
+@cnpj = 11156091000175
+@num  = 26931011202501001
+
+
+
+@bearer = eyJ4NXQiOiJaVEE1WW1SbU5Ea3dNMlUxWkRZMk9EaGxOekZsWm1WbU5XSmtPREUzWW1NeE5UWmpaREUzWlEiLCJraWQiOiJOalk1TkdRMlkyTmxNV0k0T1dSak9ESmlaREV3WkdaaE5ETXpNek5qWVRRek1XWTNNamMxTjJZeE56YzJaRGMyTVdFNE56RmpZalprTVdabFl6WmhZd19SUzI1NiIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJhdXRlbnRpa3VzIiwiYXV0IjoiQVBQTElDQVRJ T04iLCJhdWQiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwibmJmIjoxNzYxMDc3NzE1LCJhenAiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwic2NvcGUiOiJkZWZh dWx0IiwiaXNzIjoiaHR0cHM6XC9cL3B1Ymxpc2hlci5hcGlzZXJwcm8uc2VycHJvLmdvdi5icjo0NDNcL29hdXRoMlwvdG9rZW4iLCJyZWFsbSI6eyJzaWduaW5nX3RlbmFudCI6ImNhcmJv bi5zdXBlciJ9LCJleHAiOjE3NjEwODEzMTUsImlhdCI6MTc2MTA3NzcxNSwianRpIjoiMGIyYzQ1NjQtMjE3Zi00NTlkLWI1MmEtZjZhYjU1Y2M0NjI0In0.ZAVIpHU18wdcAxGcMB-n5Qsj kR_N8T6QUgYjARUCGOdTYtjLwZKaGjabxARcyNDzzAIWvPcBbZ1TepCQD02gCup7xvrEUWwOOIwWiTE2jjPo7iErxVW2fFIb-v5DrFsYB4sk0pGBWPZCDveCt3wKfueiGu34M-e_28ZSyruz nr_0FuJkEdLIEGRd93D61ybg6nFDD0IJ_SgBhMz9o-l8PFo7juqoznNKL-thG_7P-RCVTpbBAoLZ1SssZqa7bZWkFqvbPziWbCGzvm1PXTThQVqmS-Vd4I0NPnI-GsnsoMtG_Ev2tr5j2Rrj _myndyFno8VGFNsqbY_XB94LqjSP1A
+@jwt = eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyNjkzMTAxMTAwMDE4OSIsInRpcG8iOiJQSiIsImFjY2VzcyI6ImV5SjROWFFpT2lKYVZFRTFXVzFTYlU1RWEzZE5NbFV4V2tSWk1rOUVhR3hPZWtac1dtMVdiVTVYU210UFJFVXpXVzFOZUU1VVdtcGFSRVV6V2xFaUxDSnJhV1FpT2lKT2FsazFUa2RSTWxreVRteE5WMGswVDFkU2FrOUVTbWxhUkVWM1drZGFhRTVFVFhwTmVrNXFXVlJSZWs xWFdUTk5hbU14VGpKWmVFNTZZekphUkdNeVRWZEZORTU2Um1wWmFscHJUVmRhYkZsNldtaFpkMTlTVXpJMU5pSXNJbUZzWnlJNklsSlRNalUySW4wLmV5SnpkV0lpT2lKaGRYUmxiblJwYTN Weklpd2lZWFYwSWpvaVFWQlFURWxEUVZSSlQwNGlMQ0poZFdRaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYm1KbUlqb3hOell4TURjM056RTFMQ0poZW5 BaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYzJOdmNHVWlPaUprWldaaGRXeDBJaXdpYVhOeklqb2lhSFIwY0hNNlhDOWNMM0IxWW14cGMyaGxjaTVoY0d selpYSndjbTh1YzJWeWNISnZMbWR2ZGk1aWNqbzBORE5jTDI5aGRYUm9NbHd2ZEc5clpXNGlMQ0p5WldGc2JTSTZleUp6YVdkdWFXNW5YM1JsYm1GdWRDSTZJbU5oY21KdmJpNXpkWEJsY2l KOUxDSmxlSEFpT2pFM05qRXdPREV6TVRVc0ltbGhkQ0k2TVRjMk1UQTNOemN4TlN3aWFuUnBJam9pTUdJeVl6UTFOalF0TWpFM1ppMDBOVGxrTFdJMU1tRXRaalpoWWpVMVkyTTBOakkwSW4 wLlpBVklwSFUxOHdkY0F4R2NNQi1uNVFzamtSX044VDZRVWdZakFSVUNHT2RUWXRqTHdaS2FHamFieEFSY3lORHp6QUlXdlBjQmJaMVRlcENRRDAyZ0N1cDd4dnJFVVd3T09Jd1dpVEUyamp QbzdpRXJ4VlcyZkZJYi12NURyRnNZQjRzazBwR0JXUFpDRHZlQ3Qzd0tmdWVpR3UzNE0tZV8yOFpTeXJ1em5yXzBGdUprRWRMSUVHUmQ5M0Q2MXliZzZuRkREMElKX1NnQmhNejlvLWw4UEZ vN2p1cW96bk5LTC10aEdfN1AtUkNWVHBiQkFvTFoxU3NzWnFhN2JaV2tGcXZiUHppV2JDR3p2bTFQWFRUaFFWcW1TLVZkNEkwTlBuSS1Hc25zb010R19FdjJ0cjVqMlJyal9teW5keUZubzh WR0ZOc3FiWV9YQjk0THFqU1AxQSIsImNlcnRpZmljYXRlRGV0YWlscyI6eyJzZXJpYWxOdW1iZXIiOiI1NDM3ODU1Nzg3NDc3NTE2OTQ2IiwiaXNzdWVyRE4iOiJDTj1BQyBTT0xVVEkgTXV sdGlwbGEgdjUsIE9VPUFDIFNPTFVUSSB2NSwgTz1JQ1AtQnJhc2lsLCBDPUJSIiwidmFsaWRVbnRpbCI6IjIwMjYtMDctMThUMTY6NDg6MDAtMDMwMCIsInZhbGlkRnJvbSI6IjIwMjUtMDc tMThUMTY6NDg6MDAtMDMwMCIsInZlcnNpb24iOiIzIiwic3ViamVjdEROIjoiQ049Q09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBOjI2OTMxMDExMDAwMTg 5LCBPVT1DZXJ0aWZpY2FkbyBQSiBBMSwgT1U9Q2VydGlmaWNhZG8gRGlnaXRhbCwgT1U9NDYyNTU0NTkwMDAxMzcsIE9VPUFDIFNPTFVUSSBNdWx0aXBsYSB2NSwgTD1TYWx2YWRvciwgU1Q 9QkEsIE89SUNQLUJyYXNpbCwgQz1CUiJ9LCJpcCI6IjIwMS4xOC4yMzIuMTMwIiwicm9sZXMiOlt7ImlkIjoiVEVSQ0VJUk9TIiwiZGVzYyI6IlRlcmNlaXJvcyIsInRyYW5zIjpbIkRFRkF VTFQiXX1dLCJpc3MiOiJTQVBJIiwiY3BmIjoiMDA0MDczMzU1NjAiLCJub21lIjoiQUxBTklPIE1PUkVJUkEgREUgTUVORVpFUyIsImV4cCI6MTc2MTA4MTMxNSwiaWF0IjoxNzYxMDc4MjU xLCJkZXNjIjoiQ09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBIn0.PV1qQ9tQEv984lzyBO4x_jzESwCB-jDy5538NR2GRVMeDouYMD9P2wRB1DGcZF9YD5V xTvSsYfvQ8cZsNi6GnDWPqquIsamZP6cGAoZ8i88PXzQOtCEPKJRQOFkHdjmnpGOlhQP85qvuuSt5aVqlAmEiLTaA8ejXVl08pJQ1EZ1Vqhoq3BGhhmxfagy6-6o_6WCbXLYnGRfVUBzHPzL Qz_QfQ_jreuFnBG5LI_jQkQLhKuoUiEL-tTPl3wVKnUQbDxaByhw2UI91DYIfvnIGGxQFWwDH0mucKCfMr9_uQRYxW2V5mYmrnemOE_MrEqxU4-z4zuEs9E5ST5zRkQ9fT4zMYf8CgzHGPte PyxWhR92WE7thcTKDC0y73MADGa4qbtvpslRbWe4ugxpZEdOAYTwmH7wwUFO8RzOyrq15TQuM4pyC0G2DcxsiOUWkiP4as2lYamPkheBNSG5HptY9pXlS5f2k1ZbDaYB-9SjB02brvZoWY3M 5vrcAu1xYNXsMY7KcvVPMPDGknNlI6Qddz8pwBIhh_3SaijwHHqGsy9jRbNRY_O9zJ7v8T2rE4Zce8fR5FVeQVBdPWxi8dFERcp1QE7hkEnLBRcyn_d8b8FFWRBSGmaMehh8SrunokmEMCwu PT2II6jZ_UuG_CHbTPj02bXAyUlXDB7vCmM98kO0
+@pa   = 202508
+
+
+POST {{base}}/Consultar
+Authorization: Bearer {{bearer}}
+jwt_token: {{jwt}}
+Content-Type: application/json
+X-Request-Tag: PGDASD-{{$timestamp}}
+
+{
+  "contratante":       { "numero": "{{cnpj}}", "tipo": 2 },
+  "autorPedidoDados":  { "numero": "{{cnpj}}", "tipo": 2 },
+  "contribuinte":      { "numero": "{{cnpj}}", "tipo": 2 },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSULTIMADECREC14",
+    "versaoSistema": "1.0",
+    "dados": "{ \"periodoApuracao\": \"{{pa}}\" }"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+26931011202501001
+
+(26931011202501001, 26931011202502001 ou 26931011202503001).
+
+
+# === CONFIGURE AQUI ===
+$baseUrl           = "https://gateway.apiserpro.serpro.gov.br/integra-contador/v1"
+$cnpj              = "26931011000189"
+$numeroDeclaracao  = "26931011202501001"   # 17 dígitos já obtidos
+$bearer            = "eyJ4NXQiOiJaVEE1WW1SbU5Ea3dNMlUxWkRZMk9EaGxOekZsWm1WbU5XSmtPREUzWW1NeE5UWmpaREUzWlEiLCJraWQiOiJOalk1TkdRMlkyTmxNV0k0T1dSak9ESmlaREV3WkdaaE5ETXpNek5qWVRRek1XWTNNamMxTjJZeE56YzJaRGMyTVdFNE56RmpZalprTVdabFl6WmhZd19SUzI1NiIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJhdXRlbnRpa3VzIiwiYXV0IjoiQVBQTElDQVRJT04iLCJhdWQiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwibmJmIjoxNzYxMDcyMzE1LCJhenAiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwic2NvcGUiOiJkZWZhdWx0IiwiaXNzIjoiaHR0cHM6XC9cL3B1Ymxpc2hlci5hcGlzZXJwcm8uc2VycHJvLmdvdi5icjo0NDNcL29hdXRoMlwvdG9rZW4iLCJyZWFsbSI6eyJzaWduaW5nX3RlbmFudCI6ImNhcmJvbi5zdXBlciJ9LCJleHAiOjE3NjEwNzU5MTUsImlhdCI6MTc2MTA3MjMxNSwianRpIjoiYTU5NmZlMmMtY2ZlYy00Mjg2LTkyYjItNmFlZjJjMzcxMTcwIn0.fQ54LrnZwQY5UmxcbgFKTu014aa3kkFipaebWA37ctPf99l-5bnHidNQ_7eS9Y_-4zu1Hzd0FJTMe4vc04-HVvr27jHl1nXdXPl6O4e2m6TdBs3BkhuUaqKDwXAHzcjdWlA_gZdTCOQZVYyEks77dUXLunakzGy1-ayHPGsUsJjUAi-SEpmU99UJunPuOP66Z47z-8JJ7L9N0DxC38cYuoZVVzHSXjH_3XxvFWNIsUWyuQ1xVbwISjdTVtpqS3nzPt3MMKGlbEv04v8oDsWBRpa7j1x5tDUjAoiNR6fOR-bSXfKCBUYOfSgzS5fG3WFu6-xJEICYuKgDWxn-1Zwkjw"
+$jwt               = "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyNjkzMTAxMTAwMDE4OSIsInRpcG8iOiJQSiIsImFjY2VzcyI6ImV5SjROWFFpT2lKYVZFRTFXVzFTYlU1RWEzZE5NbFV4V2tSWk1rOUVhR3hPZWtac1dtMVdiVTVYU210UFJFVXpXVzFOZUU1VVdtcGFSRVV6V2xFaUxDSnJhV1FpT2lKT2FsazFUa2RSTWxreVRteE5WMGswVDFkU2FrOUVTbWxhUkVWM1drZGFhRTVFVFhwTmVrNXFXVlJSZWsxWFdUTk5hbU14VGpKWmVFNTZZekphUkdNeVRWZEZORTU2Um1wWmFscHJUVmRhYkZsNldtaFpkMTlTVXpJMU5pSXNJbUZzWnlJNklsSlRNalUySW4wLmV5SnpkV0lpT2lKaGRYUmxiblJwYTNWeklpd2lZWFYwSWpvaVFWQlFURWxEUVZSSlQwNGlMQ0poZFdRaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYm1KbUlqb3hOell4TURjeU16RTFMQ0poZW5BaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYzJOdmNHVWlPaUprWldaaGRXeDBJaXdpYVhOeklqb2lhSFIwY0hNNlhDOWNMM0IxWW14cGMyaGxjaTVoY0dselpYSndjbTh1YzJWeWNISnZMbWR2ZGk1aWNqbzBORE5jTDI5aGRYUm9NbHd2ZEc5clpXNGlJaXdpYzJOdmNHVWlPaUprWldaaGRXeDBJaXdpYVhOeklqb2lhSFIwY0hNNlhDOWNMM0IxWW14cGMyaGxjaTVoY0dselpYSndjbTh1YzJWeWNISnZMbWR2ZGk1aWNqbzBORE5jTDI5aGRYUm9NbHd2ZEc5clpXNGlMQ0p5WldGc2JTSTZleUp6YVdkdWFXNW5YM1JsYm1GdWRDSTZJbU5oY21KdmJpNXpkWEJsY2lKOUxDSmxlSEFpT2pFM05qRXdOelU1TVRVc0ltbGhkQ0k2TVRjMk1UQTNNak14TlN3aWFuUnBJam9pWVRVNU5tWmxNbU10WTJabFl5MDBNamcyTFRreVlqSXRObUZsWmpKak16Y3hNVGN3SW4wLmZRNTRMcm5ad1FZNVVteGNiZ0ZLVHUwMTRhYTNra0ZpcGFlYldBMzdjdFBmOTlsLTVibkhpZE5RXzdlUzlZXy00enUxSHpkMEZKVE1lNHZjMDQtSFZ2cjI3akhsMW5YZFhQbDZPNGUybTZUZEJzM0JraHVVYXFLRHdYQUh6Y2pkV2xBX2daZFRDT1FaVll5RWtzNzdkVVhMdW5ha3pHeTEtYXlIUEdzVXNKalVBaS1TRXBtVTk5VUp1blB1T1A2Nlo0N3otOEpKN0w5TjBEeEMzOGNZdW9aVlZ6SFNYakhfM1h4dkZXTklzVVd5dVExeFZid0lTamRUVnRwcVMzbnpQdDNNTUtHbGJFdjA0djhvRHNXQlJwYTdqMXg1dERVakFvaU5SNmZPUi1iU1hmS0NCVVlPZlNnelM1ZkczV0Z1Ni14SkVJQ1l1S2dEV3huLTFad2tqdyIsImNlcnRpZmljYXRlRGV0YWlscyI6eyJzZXJpYWxOdW1iZXIiOiI1NDM3ODU1Nzg3NDc3NTE2OTQ2IiwiaXNzdWVyRE4iOiJDTj1BQyBTT0xVVEkgTXVsdGlwbGEgdjUsIE9VPUFDIFNPTFVUSSB2NSwgTz1JQ1AtQnJhc2lsLCBDPUJSIiwidmFsaWRVbnRpbCI6IjIwMjYtMDctMThUMTY6NDg6MDAtMDMwMCIsInZhbGlkRnJvbSI6IjIwMjUtMDctMThUMTY6NDg6MDAtMDMwMCIsInZlcnNpb24iOiIzIiwic3ViamVjdEROIjoiQ049Q09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBOjI2OTMxMDExMDAwMTg5LCBPVT1DZXJ0aWZpY2FkbyBQSiBBMSwgT1U9Q2VydGlmaWNhZG8gRGlnaXRhbCwgT1U9NDYyNTU0NTkwMDAxMzcsIE9VPUFDIFNPTFVUSSBNdWx0aXBsYSB2NSwgTD1TYWx2YWRvciwgU1Q9QkEsIE89SUNQLUJyYXNpbCwgQz1CUiJ9LCJpcCI6IjIwMS4xOC4yMzIuMTMwIiwicm9sZXMiOlt7ImlkIjoiVEVSQ0VJUk9TIiwiZGVzYyI6IlRlcmNlaXJvcyIsInRyYW5zIjpbIkRFRkFVTFQiXX1dLCJpc3MiOiJTQVBJIiwiY3BmIjoiMDA0MDczMzU1NjAiLCJub21lIjoiQUxBTklPIE1PUkVJUkEgREUgTUVORVpFUyIsImV4cCI6MTc2MTA3NTkxNSwiaWF0IjoxNzYxMDcyMzE1LCJkZXNjIjoiQ09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBIn0.GbFrjJhRRjOa2yeITwUTnW7Vm0e1OtRSIlz0PB_x1meP3-hx0HNjyQXBkDrxLfK7LVmXr1oupGcn1DEX52fg9bMbVldb-xStW5GNtcMYe7vftS68C3YDTQmfQw2ZZ8nuAWtGl45rr7XdpUiUFxj9g2gU_LQX0Np26Z7xEAbFlaspRbnI0usT8ZIiT7wcHIW_TJXFELhUTrLHw8iv0-yKEqLbeS_QuiqEFss3fqtwG8y_PD8V42eM4T5zF-xcsU1NRW-i5V9T0A28B7QcwaEps7wLaEQbYSIVfaFDt5d20lyYdIBnUGGiV5UyE3ZkQxzMSz27z36OQABLl9oAtWWZaX3YylnDHxLoxPT4BP4EoEZ8_UbDDGk5ElILa-gXKCoDYWPF1UPAiuy0uX1L5DLcmC2tmXU7R-aTgPs2XBWTqT8uI-L7JYm67bO46eQ2K3D2gbV3UlmDim1zISnUIXgHJW59BbqyZ9rI8_SV6XGUVWp1wTwKiPdhd7qmSutz-25Uz1pPPI5O7qSMM2asOVAUX24BqBTqIEaQ9Bnl0pG9VTddSl857DPGzDEZG_CRscfd7Cc6kDDvlraQBdk4qcMYFpRUWVVlR_W5Y76HlTGvKqFk18_inLC989WAfPlg060YL2Y85rxiQYyRJJkIdlM0X5LCq3NvfBsLqKUrVQpLfK0"
+
+# === NÃO ALTERE ABAIXO ===
+# Headers
+$headers = @{
+  "Authorization" = "Bearer $bearer"
+  "jwt_token"     = $jwt
+  "Content-Type"  = "application/json"
+  "X-Request-Tag" = "PGDASD-$([DateTimeOffset]::Now.ToUnixTimeSeconds())"
+}
+
+# 'dados' precisa ser JSON como STRING
+$dadosStr = (@{ numeroDeclaracao = $numeroDeclaracao } | ConvertTo-Json -Compress)
+
+# Envelope padrão Integra Contador
+$bodyObj = @{
+  contratante      = @{ numero = $cnpj; tipo = 2 }
+  autorPedidoDados = @{ numero = $cnpj; tipo = 2 }
+  contribuinte     = @{ numero = $cnpj; tipo = 2 }
+  pedidoDados      = @{
+    idSistema     = "PGDASD"
+    idServico     = "CONSDECREC15"
+    versaoSistema = "1.0"
+    dados         = $dadosStr   # <- JSON em STRING
+  }
+}
+$bodyJson = $bodyObj | ConvertTo-Json -Compress -Depth 6
+
+# Chamada
+$response = Invoke-RestMethod -Method POST -Uri "$baseUrl/Consultar" -Headers $headers -Body $bodyJson
+
+# Diagnóstico rápido caso não venha 'dados'
+if (-not $response.dados) {
+  Write-Host "❌ Sem 'dados'. Status:" ($response.status | Out-String)
+  if ($response.mensagens) { "Mensagens: " + ($response.mensagens | ConvertTo-Json -Depth 6) | Write-Host }
+  throw "Verifique idServico, tokens, e o numeroDeclaracao."
+}
+
+# 'dados' é outro JSON em STRING -> desserializa
+$dados = $response.dados | ConvertFrom-Json
+
+# Verificações
+if (-not $dados.declaracao.pdf -or -not $dados.recibo.pdf) {
+  "Conteúdo de 'dados':" | Write-Host
+  ($response.dados) | Write-Host
+  throw "Não há declaracao.pdf/recibo.pdf. Revise o numeroDeclaracao."
+}
+
+# Diretório de saída
+$outDir = Join-Path $PWD "responses"
+if (!(Test-Path $outDir)) { New-Item -ItemType Directory -Path $outDir | Out-Null }
+
+# Nomes de arquivo
+$decName = if ($dados.declaracao.nomeArquivo) { $dados.declaracao.nomeArquivo } else { "declaracao-pgdasd-$($dados.numeroDeclaracao).pdf" }
+$recName = if ($dados.recibo.nomeArquivo)     { $dados.recibo.nomeArquivo }     else { "recibo-pgdasd-$($dados.numeroDeclaracao).pdf" }
+
+# Gravar PDFs
+[IO.File]::WriteAllBytes((Join-Path $outDir $decName), [Convert]::FromBase64String($dados.declaracao.pdf))
+[IO.File]::WriteAllBytes((Join-Path $outDir $recName), [Convert]::FromBase64String($dados.recibo.pdf))
+
+Write-Host "✅ PDFs salvos:"
+Write-Host " - $(Resolve-Path (Join-Path $outDir $decName))"
+Write-Host " - $(Resolve-Path (Join-Path $outDir $recName))"
+
+
+
+
+
+
+$THUMB = "9F608DF1FCB7977E41366FE5162F81EE669D5DFE"   # ajuste se usar outro PFX/contratante
+
+curl.exe -v `
+  --cert "CurrentUser\MY\$THUMB" `
+  -H "Authorization: Basic YWZ5ZjRScnk4Nm9Hc0RLbW5EaDN2aTlKcEZBYTpybkZTbnViUXFLZk5ZOXp5a1VUX2ZiVG1mU1Fh" `
+  -H "Role-Type: TERCEIROS" `
+  -H "Content-Type: application/x-www-form-urlencoded" `
+  --data "grant_type=client_credentials" `
+  https://autenticacao.sapi.serpro.gov.br/authenticate
+
+
+
+eyJ4NXQiOiJaVEE1WW1SbU5Ea3dNMlUxWkRZMk9EaGxOekZsWm1WbU5XSmtPREUzWW1NeE5UWmpaREUzWlEiLCJraWQiOiJOalk1TkdRMlkyTmxNV0k0T1dSak9ESmlaREV3WkdaaE5ETXpNek5qWVRRek1XWTNNamMxTjJZeE56YzJaRGMyTVdFNE56RmpZalprTVdabFl6WmhZd19SUzI1NiIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiJhdXRlbnRpa3VzIiwiYXV0IjoiQVBQTElDQVRJT04iLCJhdWQiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwibmJmIjoxNzYxMDU4NjUxLCJhenAiOiJhZnlmNFJyeTg2b0dzREttbkRoM3ZpOUpwRkFhIiwic2NvcGUiOiJkZWZhdWx0IiwiaXNzIjoiaHR0cHM6XC9cL3B1Ymxpc2hlci5hcGlzZXJwcm8uc2VycHJvLmdvdi5icjo0NDNcL29hdXRoMlwvdG9rZW4iLCJyZWFsbSI6eyJzaWduaW5nX3RlbmFudCI6ImNhcmJvbi5zdXBlciJ9LCJleHAiOjE3NjEwNjIyNTEsImlhdCI6MTc2MTA1ODY1MSwianRpIjoiMDU1NDMwMTktZTMxMy00YzllLWI3YjItYTJiMTBhYmQ2NjkyIn0.CWa7fOHk1Ii2BFE_0ZTOmgUa-bLV8TcLS4Yog_yA5vz8Nwd-lF4MFn69jRLFFHITnqTFdgKQFFlkLmQNR_uoZTglEb76KG-K84hd6njr_wWBhzb1nE06sVB9exZH1K2Bg16HMWqP6vSMaNH2sgMH6R33Ne9RZcik1TJaA5m8st6IILf6E7VcZBnsq5c2CXRbkXluahZ3XuYScJmWQ07Pr1Gdbth9Mai6z8xmT5k6cqEuIS4UA7Al_SWJh67reoDFCUQFErLUhN9xcTy8eTlaeNfwq7bL-OcD_YC9NzDFwXoHLlIb1-8sXWoBqYNw3r-dfm8Eg6764i0JvsCTL65prg
+
+eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIyNjkzMTAxMTAwMDE4OSIsInRpcG8iOiJQSiIsImFjY2VzcyI6ImV5SjROWFFpT2lKYVZFRTFXVzFTYlU1RWEzZE5NbFV4V2tSWk1rOUVhR3hPZWtac1dtMVdiVTVYU210UFJFVXpXVzFOZUU1VVdtcGFSRVV6V2xFaUxDSnJhV1FpT2lKT2FsazFUa2RSTWxreVRteE5WMGswVDFkU2FrOUVTbWxhUkVWM1drZGFhRTVFVFhwTmVrNXFXVlJSZWsxWFdUTk5hbU14VGpKWmVFNTZZekphUkdNeVRWZEZORTU2Um1wWmFscHJUVmRhYkZsNldtaFpkMTlTVXpJMU5pSXNJbUZzWnlJNklsSlRNalUySW4wLmV5SnpkV0lpT2lKaGRYUmxiblJwYTNWeklpd2lZWFYwSWpvaVFWQlFURWxEUVZSSlQwNGlMQ0poZFdRaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYm1KbUlqb3hOell4TURVNE5qVXhMQ0poZW5BaU9pSmhabmxtTkZKeWVUZzJiMGR6UkV0dGJrUm9NM1pwT1Vwd1JrRmhJaXdpYzJOdmNHVWlPaUprWldaaGRXeDBJaXdpYVhOeklqb2lhSFIwY0hNNlhDOWNMM0IxWW14cGMyaGxjaTVoY0dselpYSndjbTh1YzJWeWNISnZMbWR2ZGk1aWNqbzBORE5jTDI5aGRYUm9NbHd2ZEc5clpXNGlMQ0p5WldGc2JTSTZleUp6YVdkdWFXNW5YM1JsYm1GdWRDSTZJbU5oY21KdmJpNXpkWEJsY2lKOUxDSmxlSEFpT2pFM05qRXdOakl5TlRFc0ltbGhkQ0k2TVRjMk1UQTFPRFkxTVN3aWFuUnBJam9pTURVMU5ETXdNVGt0WlRNeE15MDBZemxsTFdJM1lqSXRZVEppTVRCaFltUTJOamt5SW4wLkNXYTdmT0hrMUlpMkJGRV8wWlRPbWdVYS1iTFY4VGNMUzRZb2dfeUE1dno4TndkLWxGNE1GbjY5alJMRkZISVRucVRGZGdLUUZGbGtMbVFOUl91b1pUZ2xFYjc2S0ctSzg0aGQ2bmpyX3dXQmh6YjFuRTA2c1ZCOWV4WkgxSzJCZzE2SE1XcVA2dlNNYU5IMnNnTUg2UjMzTmU5UlpjaWsxVEphQTVtOHN0NklJTGY2RTdWY1pCbnNxNWMyQ1hSYmtYbHVhaFozWHVZU2NKbVdRMDdQcjFHZGJ0aDlNYWk2ejh4bVQ1azZjcUV1SVM0VUE3QWxfU1dKaDY3cmVvREZDVVFGRXJMVWhOOXhjVHk4ZVRsYWVOZndxN2JMLU9jRF9ZQzlOekRGd1hvSExsSWIxLThzWFdvQnFZTnczci1kZm04RWc2NzY0aTBKdnNDVEw2NXByZyIsImNlcnRpZmljYXRlRGV0YWlscyI6eyJzZXJpYWxOdW1iZXIiOiI1NDM3ODU1Nzg3NDc3NTE2OTQ2IiwiaXNzdWVyRE4iOiJDTj1BQyBTT0xVVEkgTXVsdGlwbGEgdjUsIE9VPUFDIFNPTFVUSSB2NSwgTz1JQ1AtQnJhc2lsLCBDPUJSIiwidmFsaWRVbnRpbCI6IjIwMjYtMDctMThUMTY6NDg6MDAtMDMwMCIsInZhbGlkRnJvbSI6IjIwMjUtMDctMThUMTY6NDg6MDAtMDMwMCIsInZlcnNpb24iOiIzIiwic3ViamVjdEROIjoiQ049Q09QQVJUTkVSUyBGSU5URUNIIEZJTkFOQ0FTIEUgVEVDTk9MT0dJQSBMVERBOjI2OTMxMDExMDAwMTg5LCBPVT1DZXJ0aWZpY2FkbyBQSiBBMSwgT1U9Q2VydGlmaWNhZG8gRGlnaXRhbCwgT1U9NDYyNTU0NTkwMDAxMzcsIE9VPUFDIFNPTFVUSSBNdWx0aXBsYSB2NSwgTD1TYWx2YWRvciwgU1Q9QkEsIE89SUNQLUJyYXNpbCwgQz1CUiJ9LCJpcCI6IjIwMS40LjI0NS42MSIsInJvbGVzIjpbeyJpZCI6IlRFUkNFSVJPUyIsImRlc2MiOiJUZXJjZWlyb3MiLCJ0cmFucyI6WyJERUZBVUxUIl19XSwiaXNzIjoiU0FQSSIsImNwZiI6IjAwNDA3MzM1NTYwIiwibm9tZSI6IkFMQU5JTyBNT1JFSVJBIERFIE1FTkVaRVMiLCJleHAiOjE3NjEwNjIyNTEsImlhdCI6MTc2MTA1ODY1MSwiZGVzYyI6IkNPUEFSVE5FUlMgRklOVEVDSCBGSU5BTkNBUyBFIFRFQ05PTE9HSUEgTFREQSJ9.NrICZOvx0a15EBFQBStpoNPsYgINXXskNGr2LAP4jnYKdSz6RvQDpMccKD9Ao80NVQZmWXnMvYpygzoeWXbKV1PZ7AqHj1qZ3kBe3-sWjWMGC-RjOsGZMT6kVanLRlvICGRmvWXfjshRWykvNBg8wjHZB2pqZUxVDHBaPDiAlTjt22u2KGCk_t1VCktjxybt_7TKytmkCuOWg9f6uuUC4u2ppwUi6by3V4dWIGM-usmYDzsvJFn41Slm9UWRBWTQXGsHfJYRDNwtjzQ35jQ8jJmeuNR9AquYzGHDnp5_TkPYysIVHxM6mb7HozfBUi6RYIel864rkeHPOboeoTmI1vLw9RpEnOLBK4cUv_ibHf1sV3lXNYjuNCE5oDua-669IBNaYE4v1DOIW3dx_PKPdL8839CMxFXg2__RMAuT33MiDy0YZCasQqnSoK2iFlXQuu088LllG4pGGAyyKaaBjouXABy_JJMoED6yjhfag1xEECwELc1l0sDwlcjz-ttYSEOnb1-iQawgIHm1qGJXZr4ShQ_FCc7pRZ-KzhQ9MmOcTy423qzWKkfog1GECJc6T7GhE8NitW3Go7p-BbKFZ6IRHQIVqyGMe6vSAfFBSCMOwsa3ANU5Rxyz_zSfas6HDb6Dhyoyas4Ytph6HnLhKcyJfaWETKbx-grARTZmLDU

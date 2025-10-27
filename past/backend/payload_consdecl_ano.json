@@ -1,0 +1,13 @@
+@'
+{
+  "contratante":       { "numero": "11156091000175", "tipo": 2 },
+  "autorPedidoDados":  { "numero": "11156091000175", "tipo": 2 },
+  "contribuinte":      { "numero": "26931011000189", "tipo": 2 },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSDECLARACAO13",
+    "versaoSistema": "1.0",
+    "dados": "{ \"anoCalendario\": \"2025\" }"
+  }
+}
+'@ | Out-File -FilePath payload_consdecl_ano.json -Encoding utf8

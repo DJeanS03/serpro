@@ -1,0 +1,11 @@
+{
+  "contratante": { "cnpj": "11156091000175" },
+  "autorPedidoDados": { "cpfCnpj": "11156091000175" },
+  "contribuinte": { "cnpj": "26931011000189" },
+  "pedidoDados": {
+    "idSistema": "PGDASD",
+    "idServico": "CONSDECREC15",
+    "versaoSistema": "1.0",
+    "dados": "{\"numeroDeclaracao\":\"00000000202508001\"}"
+  }
+}
