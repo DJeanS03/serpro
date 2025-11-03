@@ -3,18 +3,16 @@ import { AppModule } from './app.module';
 import helmet from 'helmet';
 import { ValidationPipe } from '@nestjs/common';
 import { Logger } from 'nestjs-pino';
+import { HttpUpstreamFilter } from './common/filters/http-upstream.filter'; // <-- add
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
 
-  // Logger (pino)
   app.useLogger(app.get(Logger));
 
-  // Segurança básica
   app.use(helmet());
   app.enableCors();
 
-  // Validação global (sem any, com transformação)
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -24,7 +22,9 @@ async function bootstrap() {
     }),
   );
 
-  // Prefixo para versionamento da API
+  // 🔒 Filtro global para AxiosError (propaga 4xx do upstream)
+  app.useGlobalFilters(new HttpUpstreamFilter());
+
   app.setGlobalPrefix('v1');
 
   const port = Number(process.env.PORT ?? 3000);

@@ -12,7 +12,11 @@ import { PgdasdModule } from './pgdasd/pgdasd.module';
     ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     LoggerModule.forRoot({
       pinoHttp: {
-        redact: ['req.headers.authorization', 'req.headers.jwt_token'],
+        redact: [
+          'req.headers.authorization',
+          'req.headers.jwt_token',
+          'req.headers.autenticar_procurador_token',
+        ],
       },
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 60 }]),

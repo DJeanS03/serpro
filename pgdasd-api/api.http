@@ -29,3 +29,13 @@ GET {{host}}/v1/pgdasd/download?cnpjContribuinte=11156091000175&pa=202504&tipo=d
 
 ### PGDASD — download direto (recibo)
 GET {{host}}/v1/pgdasd/download?cnpjContribuinte=11156091000175&pa=202504&tipo=recibo
+
+### Espera: 403 do SERPRO (propagado), com mensagens.[0].codigo AcessoNegado-ICGERENCIADOR-018
+POST http://localhost:3002/v1/pgdasd/periodos
+Content-Type: application/json
+
+{
+  "ano": 2024,
+  "cnpjContribuinte": "11156091000175",
+  "cnpjContratante": "26931011000189"
+}
